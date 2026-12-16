@@ -28,12 +28,12 @@
 
 [![Jun’s laptop with Work selected. The preview lists Tide Tables and Fold Index.](docs/preview/desk.webp)](examples/first/README.md#work)
 
-Open **Tide Tables** to see how Jun made tide times easier to find on a walk. Choose **Experience** in the sidebar or under **All sections** on a phone to read about Jun’s work at Fieldline Press.
+From [Work](examples/first/README.md#work), open [Tide Tables](examples/first/README.md#tide-tables) to see why Jun moved tide times to the page edges. For Jun’s role at Fieldline Press, choose [Experience](examples/first/README.md#experience) in the sidebar or under **All sections** on a phone.
 
 <p align="center">
-  <a href="examples/first/README.md#work"><img src="docs/preview/books.png" width="288" alt="Jun’s Work page lists a field guide and a poetry pamphlet. Read the project list."></a>
-  <a href="examples/first/README.md#tide-tables"><img src="docs/preview/field-guide.png" width="288" alt="Tide Tables shows why Jun moved the times to the page edges. Read the project."></a>
-  <a href="examples/first/README.md#experience"><img src="docs/preview/press.png" width="288" alt="Experience at Fieldline Press from 2022 to 2025. Read Jun’s work history."></a>
+  <a href="examples/first/README.md#work"><img src="docs/preview/books.png" width="32%" alt="Work — Jun’s field guide and poetry pamphlet"></a>
+  <a href="examples/first/README.md#tide-tables"><img src="docs/preview/field-guide.png" width="32%" alt="Tide Tables — design decisions for a field guide"></a>
+  <a href="examples/first/README.md#experience"><img src="docs/preview/press.png" width="32%" alt="Experience — book designer at Fieldline Press, 2022–2025"></a>
 </p>
 
 **Prefer to read?** Choose **Quick 2D view** on the homepage or **2D View** from the studio. The directory links to [Work](examples/first/README.md#work), [About](examples/first/README.md#about), [Experience](examples/first/README.md#experience), [Education](examples/first/README.md#education) and [Skills](examples/first/README.md#skills). On GitHub, the screenshots above open the same stories in Markdown.
@@ -42,7 +42,7 @@ The demo’s **GitHub** and **LinkedIn** stickers lead to the platform homepages
 
 ## Run the demo locally
 
-Explore Mina Lin’s fictional portfolio on your computer. With Node.js 22.13 or later, open the project folder and run
+The demo opens in **Ink & Mist**, the room on the cover. To explore Mina Lin’s fictional portfolio locally, open the project folder with Node.js 22.13 or later and run
 
 ```sh
 npm ci

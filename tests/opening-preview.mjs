@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { previewServer, readDemo } from '../tools/release/demo.mjs';
-import { rooms } from '../tools/study/rooms/catalog.mjs';
+import { rooms, roomLooks } from '../tools/study/rooms/catalog.mjs';
 import { ready } from './scene-checks.mjs';
 
 const files = readDemo('dist/demo');
+const { studio } = JSON.parse(files.get('navigation.json'));
+for (const [key, value] of Object.entries(roomLooks['ink-crane'])) {
+  assert.equal(studio[key], value, 'Demo cover mismatch for ' + key);
+}
 assert(!files.get('portfolio/index.html').includes('id="opening"'));
 const server = previewServer(files);
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -45,7 +49,8 @@ try {
   const animations = new Set();
   for (const [i, room] of rooms.entries()) {
     // The interactive bundle has not arrived yet. The cover must already work.
-    const p = await visit('?room=' + room.id, {}, (p) => p.route('**/study/viewer.js', () => {}));
+    const url = room.id === studio.room ? '' : '?room=' + room.id;
+    const p = await visit(url, {}, (p) => p.route('**/study/viewer.js', () => {}));
     animations.add(await checkCover(p, room.id));
     await p.setViewportSize({ width: 640, height: 320 });
     await checkCover(p, room.id);
@@ -88,11 +93,13 @@ try {
 
   const quiet = await visit('', { reducedMotion: 'reduce' }, async (p) => {
     await p.route('**/study/viewer.js', () => {});
-    await p.addInitScript(() =>
-      sessionStorage.setItem(
-        'folio:' + location.origin + '/index.html',
-        JSON.stringify({ configuredRoom: 'study', room: 'forest', night: true }),
-      ),
+    await p.addInitScript(
+      (configuredRoom) =>
+        sessionStorage.setItem(
+          'folio:' + location.origin + '/index.html',
+          JSON.stringify({ configuredRoom, room: 'forest', night: true }),
+        ),
+      studio.room,
     );
   });
   await checkCover(quiet, 'forest', false);

@@ -24,17 +24,7 @@
     "links": []
   },
   "studio": {
-    "room": "study",
-    "character": "03",
-    "top": "hoodie",
-    "bottom": "joggers",
-    "shoes": "trainers",
-    "bag": "satchel",
-    "paintings": [
-      "hills",
-      "bird"
-    ],
-    "pet": "cat"
+    "preset": "ink-crane"
   },
   "navigation": [
     {
