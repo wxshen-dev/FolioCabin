@@ -85,9 +85,11 @@ function instrument(parent, m, shade) {
 
 export function library(back, m, bag, shade) {
   if (bag) {
+    // The middle hook is part of the hull. Leave space beside the porthole.
     const item = hangingBag(back, bag);
-    item.position.set(-0.757, 1.556, 0.221);
-    item.rotation.z = -0.054;
+    item.position.set(-0.768, 1.571, 0.233);
+    item.scale.multiplyScalar(0.79);
+    item.rotation.z = -0.029;
   }
   const w = 1.5,
     x = 0.54;

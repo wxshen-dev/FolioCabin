@@ -2,8 +2,8 @@ import { rooms, roomLooks, roomById, presetById } from './catalog.mjs';
 import { requestedLook } from './request.mjs';
 import { parseLook } from '../../closet/catalog.mjs';
 
-// The portable site has one assembled actor. Only the shared-asset demo
-// can request a different outfit. A room-only URL never implies an outfit.
+// Bags are room props. A pinned choice (including null) survives a room change.
+// Only the shared-asset demo can request a different outfit.
 export function applySelection(studio, url, saved, shared) {
   const request = requestedLook(studio.room, url, saved);
   const preset = shared && presetById(request.preset) && request.preset;
@@ -14,7 +14,10 @@ export function applySelection(studio, url, saved, shared) {
     Object.assign(studio, { character: person, ...wear });
   }
   const room = roomById(request.room);
-  if (room) studio.room = room.id;
+  if (room) {
+    studio.room = room.id;
+    if (!look?.bag && (preset || !studio.bagPinned)) studio.bag = room.bag;
+  }
   return { preset: preset || undefined, look: look ? request.look : undefined };
 }
 
@@ -58,7 +61,9 @@ export function setupRooms(studio, viewerURL, on, shared, selection) {
       el.setAttribute('aria-pressed', String((el.dataset.change === 'preset') === all));
     note.textContent = all
       ? 'Use the suggested character, outfit, bag and pet.'
-      : 'Keep your character and outfit in the new space.';
+      : studio.bagPinned && !selection.preset
+        ? 'Keep your character, outfit and bag choice.'
+        : 'Keep your character and outfit. Each room has its own bag.';
     options.classList.toggle('presets', all);
     const ids = all ? Object.keys(roomLooks) : rooms.map((r) => r.id);
     options.replaceChildren(

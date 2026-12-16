@@ -93,6 +93,8 @@ Include only owner-approved destinations in `publicLinks`. The first link to eac
 
 Use `ink-pine`, `ink-bamboo` or `ink-crane` for additional ink-room outfits. The `silver` and `tea` fringe options work independently of the base character. `ocean` is an additional fixed palette. A preset supplies starting values. Explicit overrides take precedence. New models or bespoke architecture require separate asset work.
 
+Leave out `studio.bag` to follow the room. Each room has a matching bag, from the silk purse in Ink & Mist to the field pack in Orbital Lab. Set a bag ID to keep it across room changes, or use `null` to keep the hook empty. Choosing a complete look in the demo resets the bag to the room default.
+
 ### Verify and hand off
 
 Compare all factual claims and dates with the resume. Check the supplied public links and whether an email should appear. Local verification checks internal destinations. It does not request external sites, establish consent, detect every private detail or confirm that claims are true.

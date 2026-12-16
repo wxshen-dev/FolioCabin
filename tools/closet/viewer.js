@@ -380,9 +380,13 @@ function select(look) {
   for (const rail of all('.rail'))
     for (const b of rail.querySelectorAll('button'))
       pressed(b, b.dataset.item === selection[rail.dataset.slot]);
+  if (showBag()) {
+    $('.rail.active [aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
   document.body.classList.toggle('paired', compare);
   $('#no').textContent = showBag()
-    ? 'BAG 0' + (bags.items.findIndex((i) => i.id === bag) + 1) + ' / 06'
+    ? 'BAG ' + String(bags.items.findIndex((i) => i.id === bag) + 1).padStart(2, '0') +
+      ' / ' + String(bags.items.length).padStart(2, '0')
     : 'LOOK ' + String(id + 1).padStart(4, '0') + ' / ' + looks.length;
   $('h1').textContent = showBag()
     ? getItem(bags, bag).name
@@ -411,7 +415,8 @@ function updateHint() {
 }
 function step(amount) {
   if (showBag()) {
-    bag = bags.items[(bags.items.findIndex((x) => x.id === bag) + 6 + amount) % 6].id;
+    const count = bags.items.length;
+    bag = bags.items[(bags.items.findIndex((x) => x.id === bag) + count + amount) % count].id;
     select(choice);
     return;
   }

@@ -365,12 +365,16 @@ export function furniture(ctx, scene, contacts, bag) {
   }
   box(p, city ? m.rim : wood, 0, under - 0.026, 0.668, 1.61, 0.051, 0.029, 0.004);
   if (bag) {
-    rod(p, m.brass, [0.926, top - 0.019, 0.426], [1.028, top - 0.019, 0.426], 0.013);
-    bead(p, m.brass, 1.018, top - 0.013, 0.426, 0.018);
+    const z = nordic ? 0.502 : city ? 0.49 : 0.443;
+    const scale = { ink: 0.8, garden: 0.78, forest: 0.756, loft: 0.83, nordic: 0.81 }[key];
+    const mount = 1.055;
+    rod(p, m.brass, [0.928, top - 0.023, z], [mount + 0.028, top - 0.023, z], 0.012);
+    bead(p, m.brass, mount + 0.03, top - 0.02, z, 0.019);
     const g = hangingBag(p, bag);
-    g.position.set(1.017, top - 0.007, 0.426);
-    g.rotation.y = 0.955;
-    g.scale.multiplyScalar(0.753);
+    g.position.set(mount, top - 0.004, z);
+    g.rotation.y = 0.93;
+    g.scale.multiplyScalar(Math.min(scale, (top - 0.046) / 0.68));
+    shade(p, mount, 0.006, z, 0.455, 0.528, 0.29);
   }
 }
 

@@ -243,21 +243,21 @@ export function globe(o, x, y, z) {
   ring(g, brass, 0, 0, 0, 0.321, 0.006, true);
 }
 function hangBag(o, id) {
-  const rack = G(o, 'Hall pegs', -2.54, 2.175, 0);
+  const rack = G(o, 'Hall pegs', -2.58, 2.384, 0);
   const pegR = 0.045,
-    capZ = 0.316,
+    capZ = 0.452,
     spacing = 0.31;
   B(rack, oak, 0, 0.007, 0.106, 1.594, 0.112, 0.127, 0.016);
   for (let i = -2; i <= 2; i++) {
     const x = i * spacing;
-    face(rack, bark, x, 0, 0.229, pegR, 0.177);
+    face(rack, bark, x, 0, 0.295, pegR, 0.315);
     face(rack, bark, x, 0, capZ, 0.052, 0.033);
     ring(rack, bark, x, 0, capZ + 0.014, 0.045, 0.007);
     face(rack, brass, x, 0, capZ + 0.018, 0.015, 0.005);
   }
   const item = hangingBag(rack, id);
-  item.position.set(-spacing, 0, 0.215);
-  item.scale.multiplyScalar(1 / 0.38);
+  item.position.set(0, 0.066, 0.358);
+  item.scale.multiplyScalar(0.8 / 0.38);
 }
 function furnishings(o, bag) {
   for (const [y, w] of [

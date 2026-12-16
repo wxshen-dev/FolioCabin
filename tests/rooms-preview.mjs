@@ -68,14 +68,17 @@ async function mobile() {
   bins = [];
   await switchTo(page, 'forest');
   assert.equal(new URL(page.url()).searchParams.get('look'), look);
+  assert.equal(await page.getAttribute('body', 'data-bag'), 'mini');
   assert.deepEqual(bins.sort(), original);
   await page.waitForTimeout(1000);
   await page.screenshot({ path: folder + 'custom-phone.png' });
   await switchTo(page, 'garden', true);
+  assert.equal(await page.getAttribute('body', 'data-bag'), 'kinchaku');
   assert(!new URL(page.url()).searchParams.has('look'));
   assert.equal(new URL(page.url()).searchParams.get('preset'), 'garden');
   assert.match(await page.locator('[data-view=cat]').textContent(), /Shiba/);
   await switchTo(page, 'loft');
+  assert.equal(await page.getAttribute('body', 'data-bag'), 'camera');
   assert.match(await page.locator('[data-view=cat]').textContent(), /Shiba/);
   await page.reload();
   await ready(page);

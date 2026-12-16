@@ -133,6 +133,8 @@ test('rejects a wrong clothing slot or a different bind pose', () => {
   assert.throws(() => assemble({ ...files, hoodie }, looks[0]), /Incompatible bind pose/);
 });
 test('item links accept only catalog values and preserve legacy look codes', () => {
+  const thumbs = [...slots, hairstyles, bags].flatMap((slot) => slot.items.map((item) => item.id));
+  assert.equal(new Set(thumbs).size, thumbs.length, 'Every wardrobe thumbnail needs its own key');
   assert.equal(parseLook('01-hoodie-joggers-trainers').person, '01');
   assert.equal(parseLook('02-bomber-cargo-runners~bun~camera').hair, 'bun');
   assert.equal(parseLook('02-bomber-cargo-runners~~camera').bag, 'camera');

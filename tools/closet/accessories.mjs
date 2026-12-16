@@ -55,6 +55,7 @@ try {
   await p.addScriptTag({ content: source });
   for (const { id, source } of [...bags.items, ...hairstyles.items]) {
     if (process.argv.includes('--fringe') && source !== 'fringe') continue;
+    if (process.argv.includes('--bags') && source) continue;
     const asset = (key) => readFileSync('assets/wardrobe/' + key + '.glb');
     let base = source ? asset(source).toString('base64') : null;
     if (source === 'fringe') {

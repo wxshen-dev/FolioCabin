@@ -39,6 +39,7 @@ test('a minimal preset builds the configured room and accepts independent overri
   assert.equal(s.hair, 'tea');
   assert.equal(s.pet, 'shiba');
   assert.equal(s.bag, null);
+  assert.equal(s.bagPinned, true);
   assert.equal(s.character, '06');
   assert.equal(s.top, 'stripe');
   assert.equal(s.bottom, 'pleats');

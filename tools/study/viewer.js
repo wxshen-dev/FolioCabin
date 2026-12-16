@@ -58,6 +58,7 @@ function saved() {
 const configuredRoom = index.studio.room;
 const selection = applySelection(index.studio, new URL(location.href), saved(), __ITEMS__);
 body.dataset.room = index.studio.room;
+if (index.studio.bag) body.dataset.bag = index.studio.bag;
 applyTheme(document.documentElement, index.studio.room);
 setupRooms(index.studio, viewerURL, on, __ITEMS__, selection);
 const presets = { ...roomPresets(index.studio.room, index.navigation.length) };

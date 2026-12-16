@@ -232,7 +232,7 @@ try {
   assert.deepEqual(external, []);
   assert.deepEqual(errors, []);
   console.log(
-    '100 standing, 6 typing outfits, 8 hair options and 6 bags, both GLB exports, compare, playback, controls, URL, 4 viewports, no network requests or errors',
+    '100 standing, 6 typing outfits, 8 hair options and ' + bags.items.length + ' bags, both GLB exports, compare, playback, controls, URL, 4 viewports, no network requests or errors',
   );
 } finally {
   await browser.close();

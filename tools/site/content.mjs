@@ -2,7 +2,7 @@ import { themes } from '../theme/theme.mjs';
 import { lstatSync, readFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import MarkdownIt from 'markdown-it';
-import { resolveStudio } from '../study/rooms/catalog.mjs';
+import { resolveStudio, roomById } from '../study/rooms/catalog.mjs';
 import { slots, hairstyles, bags } from '../closet/catalog.mjs';
 
 export function ensure(ok, where) {
@@ -117,7 +117,8 @@ export function compileProfile(root, base, site, pageSource) {
   const art = studio.paintings === undefined ? ['hills', 'bird'] : (studio.paintings ?? []);
   ensure(Array.isArray(art) && art.every((key) => ['hills', 'bird'].includes(key)), 'studio.paintings');
   selection.paintings = [...new Set(art)];
-  selection.bag = studio.bag === undefined ? 'satchel' : studio.bag;
+  selection.bag = studio.bag === undefined ? roomById(studio.room)?.bag ?? null : studio.bag;
+  if (site.studio.bag !== undefined) selection.bagPinned = true;
   ensure(selection.bag === null || bags.items.some((i) => i.id === selection.bag), 'studio.bag');
   if (studio.hair != null) {
     ensure(

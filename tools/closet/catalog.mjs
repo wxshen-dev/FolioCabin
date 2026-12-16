@@ -91,6 +91,9 @@ export const bags = {
     { id: 'scout', name: 'Weekender' },
     { id: 'camera', name: 'Camera bag' },
     { id: 'mini', name: 'Clay purse' },
+    { id: 'jade', name: 'Plum blossom silk purse' },
+    { id: 'kinchaku', name: 'Indigo kinchaku' },
+    { id: 'capsule', name: 'Orbital field pack' },
   ],
 };
 export const naturalHair = (person) => hairstyles.items.find((x) => x.source === person).id;
@@ -129,5 +132,5 @@ export function parseLook(input) {
   const [key, hair, bag, ...rest] = input.split('~');
   const look = looks.find((l) => code(l) === key);
   if (!look || rest.length || (hair && !getItem(hairstyles, hair)) || (bag && !getItem(bags, bag))) return;
-  return { ...look, hair: hair || undefined, bag: bag || 'satchel' };
+  return { ...look, hair: hair || undefined, ...(bag && { bag }) };
 }
