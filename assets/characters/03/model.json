@@ -1,0 +1,23 @@
+{
+  "id": "copper-braid",
+  "revision": 8,
+  "kind": "static-study",
+  "file": "character.glb",
+  "units": "m",
+  "up": "+Y",
+  "front": "+Z",
+  "parts": [
+    "Body",
+    "Bottom",
+    "Hair",
+    "Head",
+    "Shoes",
+    "Top"
+  ],
+  "vertices": 194585,
+  "triangles": 332280,
+  "primitives": 27,
+  "textures": 5,
+  "bytes": 12452964,
+  "sha256": "b8dd417c1fb9737b53c7e738e86be0be40f09d1600815e5cd25e8acc880ad357"
+}

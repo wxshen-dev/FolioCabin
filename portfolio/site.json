@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "demo": true,
+  "lang": "en",
+  "basePath": "/",
+  "theme": "auto",
+  "profile": {
+    "name": "Mina",
+    "brand": "Mina Lin",
+    "headline": [
+      "Small objects,",
+      "big stories."
+    ],
+    "roles": [
+      "Product designer",
+      "Illustrator",
+      "Hangzhou"
+    ],
+    "role": "Product designer and illustrator in Hangzhou.",
+    "intro": "I design playful objects and draw the little rituals that grow around them.",
+    "email": "mina@example.com",
+    "art": "media/studio.webp",
+    "alt": "Mina working at a wooden desk while a ginger cat naps on the rug.",
+    "links": []
+  },
+  "studio": {
+    "room": "study",
+    "character": "03",
+    "top": "hoodie",
+    "bottom": "joggers",
+    "shoes": "trainers",
+    "bag": "satchel",
+    "paintings": [
+      "hills",
+      "bird"
+    ],
+    "pet": "cat"
+  },
+  "navigation": [
+    {
+      "id": "work",
+      "type": "work",
+      "teaser": "Pocket cameras, packaging and miniature rooms.",
+      "label": "Work",
+      "icon": "camera",
+      "page": "pages/work.md",
+      "items": [
+        {
+          "id": "snap",
+          "title": "One Frame",
+          "category": "Product design",
+          "date": "2026-10-18",
+          "summary": "A pocket camera for taking just one photograph a day.",
+          "page": "pages/snap.md",
+          "cover": "media/snap.webp",
+          "alt": "A mint green camera with a white flower by the lens."
+        },
+        {
+          "id": "sunny",
+          "title": "Sunny Breakfast Club",
+          "category": "Illustration",
+          "date": "2026-08-06",
+          "summary": "A milk carton and a slice of toast for a neighborhood bakery.",
+          "page": "pages/sunny.md",
+          "cover": "media/breakfast.webp",
+          "alt": "A carton of milk beside smiling toast with a pat of butter."
+        },
+        {
+          "id": "cloud",
+          "title": "Cloud Radio",
+          "category": "Product design",
+          "date": "2026-06-21",
+          "summary": "A portable radio that plays the sounds of familiar places.",
+          "page": "pages/cloud.md",
+          "cover": "media/radio.webp",
+          "alt": "A blue player floating above clouds with golden notes."
+        },
+        {
+          "id": "desk",
+          "title": "The little studio",
+          "category": "Scene design",
+          "date": "2026-04-12",
+          "summary": "A desk, a cat and a room small enough to fit in your pocket.",
+          "page": "pages/desk.md",
+          "cover": "media/studio.webp",
+          "alt": "Mina working at a wooden desk while a ginger cat naps on the rug."
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "type": "notes",
+      "teaser": "Small discoveries from my sketchbook.",
+      "label": "Notes",
+      "icon": "book",
+      "page": "pages/notes.md",
+      "items": [
+        {
+          "id": "one-frame",
+          "title": "One photo a day",
+          "category": "Observation",
+          "date": "2026-11-20",
+          "summary": "What happens when you leave the shutter alone until supper?",
+          "page": "pages/one-frame.md"
+        },
+        {
+          "id": "chair",
+          "title": "Where the feet land",
+          "category": "Process",
+          "date": "2026-09-13",
+          "summary": "A chair tells you more about a seated character than a ruler can.",
+          "page": "pages/chair.md"
+        },
+        {
+          "id": "blue-hour",
+          "title": "The six o’clock sound map",
+          "category": "Field notes",
+          "date": "2026-07-07",
+          "summary": "Drawing a street with my eyes closed.",
+          "page": "pages/blue-hour.md"
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "type": "about",
+      "teaser": "Life in Hangzhou with my cat, Mochi.",
+      "label": "About",
+      "icon": "person",
+      "page": "pages/about.md"
+    },
+    {
+      "id": "experience",
+      "type": "page",
+      "label": "Experience",
+      "icon": "case",
+      "teaser": "From student studio to independent practice.",
+      "page": "pages/experience.md"
+    },
+    {
+      "id": "toolkit",
+      "type": "page",
+      "label": "Tools",
+      "icon": "pencil",
+      "teaser": "What I sketch, prototype and build with.",
+      "page": "pages/toolkit.md"
+    },
+    {
+      "id": "contact",
+      "type": "contact",
+      "teaser": "Get in touch about a project.",
+      "label": "Contact",
+      "icon": "mail",
+      "page": "pages/contact.md"
+    },
+    {
+      "id": "github",
+      "type": "link",
+      "icon": "github",
+      "label": "GitHub",
+      "url": "https://github.com/",
+      "teaser": "Demo link to the GitHub homepage."
+    },
+    {
+      "id": "linkedin",
+      "type": "link",
+      "icon": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/",
+      "teaser": "Demo link to the LinkedIn homepage."
+    }
+  ]
+}

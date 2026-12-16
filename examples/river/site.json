@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "demo": true,
+  "lang": "en",
+  "basePath": "/river/",
+  "theme": "auto",
+  "profile": {
+    "name": "Lan",
+    "brand": "Lan Jiang",
+    "role": "Independent field recordist in Quanzhou.",
+    "roles": [
+      "Field recordist",
+      "Quanzhou"
+    ],
+    "headline": [
+      "After the tide,",
+      "a sound."
+    ],
+    "intro": "I record boats coming in to the quay and the last few minutes before the shops close.",
+    "email": "lan@example.org",
+    "art": "media/recorder.webp",
+    "alt": "A blue recorder resting on a cloud between musical notes.",
+    "links": []
+  },
+  "studio": {
+    "preset": "ink-crane",
+    "pet": null
+  },
+  "navigation": [
+    {
+      "id": "sounds",
+      "type": "work",
+      "label": "Recordings",
+      "icon": "radio",
+      "page": "pages/sounds.md",
+      "items": [
+        {
+          "id": "bridge",
+          "title": "Under the bridge at ebb tide",
+          "date": "2026-08-15",
+          "category": "Field recording",
+          "summary": "A wooden hull taps a tire and a wave brushes the steps.",
+          "page": "pages/bridge.md",
+          "cover": "media/recorder.webp",
+          "alt": "A blue recorder resting on a cloud between musical notes."
+        }
+      ],
+      "teaser": "Field notes from the quayside."
+    },
+    {
+      "id": "about",
+      "type": "about",
+      "label": "About",
+      "icon": "person",
+      "page": "pages/about.md",
+      "teaser": "How I choose a place to listen."
+    },
+    {
+      "id": "contact",
+      "type": "contact",
+      "label": "Contact",
+      "icon": "mail",
+      "page": "pages/contact.md",
+      "teaser": "Get in touch about a project."
+    }
+  ]
+}

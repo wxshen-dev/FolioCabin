@@ -1,0 +1,178 @@
+[
+  {
+    "file": "characters/01/character.glb",
+    "sha256": "79e188181d4731c0b3ea2c762e128c2cf6f081444eed58a18fa6d903ccff0340"
+  },
+  {
+    "file": "characters/01/motion/workbench.glb",
+    "sha256": "96fa1fa718d93c07d540e998b00f0b600a6a395a66ed4bd0392467b88ebabfd7"
+  },
+  {
+    "file": "characters/03/character.glb",
+    "sha256": "b8dd417c1fb9737b53c7e738e86be0be40f09d1600815e5cd25e8acc880ad357"
+  },
+  {
+    "file": "shared/hands/Hand_L.glb",
+    "sha256": "c376c0db8d43d33136c19be48e2e679b389048f2c3933aaa0743d9fd2ec07278"
+  },
+  {
+    "file": "shared/hands/Hand_R.glb",
+    "sha256": "6dd39911e72addbdc37bc007d58610cb25e0034e1e463f5b565942293418a104"
+  },
+  {
+    "file": "studies/06-tea.glb",
+    "sha256": "c5f3adc2a71725a112c62ab312f18b02f40fca99da13fc17a6490f9ba6b8bfee"
+  },
+  {
+    "file": "wardrobe/01.glb",
+    "sha256": "493319cc9f89c9b602fb7393750bf15fcf33761299ab86fe2b5dada1ff9408c9"
+  },
+  {
+    "file": "wardrobe/02.glb",
+    "sha256": "de5741309e0509ff205da9a048b473f494c7457bda63fadb48a7a83b22041b53"
+  },
+  {
+    "file": "wardrobe/03.glb",
+    "sha256": "39d7e1ecf7d554dbf039b5a7f9c259f3d969f6de10bda261399b5e88cf027ba7"
+  },
+  {
+    "file": "wardrobe/04.glb",
+    "sha256": "63dea99e0a0520e3f0cc3b97caf363226fef76dd9041491832a36d56a1c2d7e6"
+  },
+  {
+    "file": "wardrobe/05.glb",
+    "sha256": "3b8fc265e881b7383ed05be26584c6cad1cb3503d98cce4c79c9d11635209db7"
+  },
+  {
+    "file": "wardrobe/06.glb",
+    "sha256": "b025f5382e71653316bddf0378fce9f4c8e53fce85fc2bed2c9598a403324268"
+  },
+  {
+    "file": "wardrobe/bamboo.glb",
+    "sha256": "ba6eca0ef8324e9885b76aca03af5d5a935b7c926b65e365891e5861ceddadad"
+  },
+  {
+    "file": "wardrobe/bomber.glb",
+    "sha256": "a594f9f75617800c7c89e5939ce3c03d0a4add442515dae549cec4174c42eac1"
+  },
+  {
+    "file": "wardrobe/boots.glb",
+    "sha256": "aae4ea1f14bc6579da2436e57b82fbe5e1768952df503181017271bed719a3d8"
+  },
+  {
+    "file": "wardrobe/cable.glb",
+    "sha256": "6c568deb5f5531c7006fa5a037b1490675ded925bf85aecff972aed47fcc6519"
+  },
+  {
+    "file": "wardrobe/canvas.glb",
+    "sha256": "dbc1b79c2fc68b1c20c5a20cede0657a92844a1a43111f4edddc92ea0d03a55e"
+  },
+  {
+    "file": "wardrobe/cardigan.glb",
+    "sha256": "8d6017237e7bedd020bbff6569c1ddf38b82a0e480b430aa58e58240e03e5bf3"
+  },
+  {
+    "file": "wardrobe/cargo.glb",
+    "sha256": "e89c617d0cd5d8055f11865aca9aa526e8176d2d90602c466964c8fc14a4a8e7"
+  },
+  {
+    "file": "wardrobe/cloud.glb",
+    "sha256": "a65249c603bfd517e2358a0a098723d1055f837567d67bbff4ad958dcaa228bb"
+  },
+  {
+    "file": "wardrobe/crane.glb",
+    "sha256": "f70a4a53abdd7f691007235f943d8a212a19f071e51b17237f289b27c1883676"
+  },
+  {
+    "file": "wardrobe/denim.glb",
+    "sha256": "6cec4ae449d31bec618af17ed7c37bcef4e96214dce185228c62c28c71567aa4"
+  },
+  {
+    "file": "wardrobe/desk.glb",
+    "sha256": "e65f29bec64b67b7c068aa6c901e15ed4e2b2ab2345cee66bdfbe0639bbfb342"
+  },
+  {
+    "file": "wardrobe/fringe.glb",
+    "sha256": "6af252d50e0d1b4fa18a9e15fcef34ed723e039c8fd47d77d45c226ef249fa55"
+  },
+  {
+    "file": "wardrobe/hightops.glb",
+    "sha256": "12ddc672428998977dcd259c09ed5deb889ec4408c0a9808340c4152c921fe0a"
+  },
+  {
+    "file": "wardrobe/hoodie.glb",
+    "sha256": "6f6c4c60cc0d4e22c6c6d6ed9d98229188a0574dfdfc682145af4498b5d4fcfa"
+  },
+  {
+    "file": "wardrobe/indigo.glb",
+    "sha256": "98fce0d63349c1b45adbbe906296c61a8546c01ac461159e6e15ddc2c4076a15"
+  },
+  {
+    "file": "wardrobe/joggers.glb",
+    "sha256": "717adf79a19ccfa0074ebb5f70b2e5fe7770bfc24242dcb3228c08959ed094f3"
+  },
+  {
+    "file": "wardrobe/lilac.glb",
+    "sha256": "1da47c75ab542a7eb54c42b7e866a9f24601e39e9db48c69a93f067b39a8ebc1"
+  },
+  {
+    "file": "wardrobe/linen.glb",
+    "sha256": "082aaa36b57f9ab3830207ca43738ac81c7fb5ceb01bde1df877343bd6f6db31"
+  },
+  {
+    "file": "wardrobe/loafers.glb",
+    "sha256": "d4cec23b30094afa31c2f8819f81a6a96b3e566200d6a399c919321678678cd3"
+  },
+  {
+    "file": "wardrobe/pearl.glb",
+    "sha256": "bfaa4152479c49c5ddc0dda4171aa4c09617ab881b407b45df1b7c5befa08376"
+  },
+  {
+    "file": "wardrobe/petal.glb",
+    "sha256": "05172d3bd1f7cd655b30d594d8488cd54e0429842b77cadf8e88592ed5272721"
+  },
+  {
+    "file": "wardrobe/pine.glb",
+    "sha256": "d33e765d0994735a134e5b21fb96f9818a61487d165aaf6214d1df86ebc2dc13"
+  },
+  {
+    "file": "wardrobe/pleats.glb",
+    "sha256": "d025da88f6cabc05cc5aa858df5e798e188677a82cfc7ae3053cdf76c43c20ab"
+  },
+  {
+    "file": "wardrobe/plum.glb",
+    "sha256": "d4f1d09d8f69e426340758748a9015636211bf9265d60ec3eb0e08106af692fa"
+  },
+  {
+    "file": "wardrobe/ranger.glb",
+    "sha256": "d398b4331f8c2d3e458635b719cd3857fb785b1c55771b56795ee1bce65186a9"
+  },
+  {
+    "file": "wardrobe/runners.glb",
+    "sha256": "7b9a1224c6a829ce76a0ff243991b70c910c6cfc607eeb8eb854ed85a17d80d2"
+  },
+  {
+    "file": "wardrobe/slate.glb",
+    "sha256": "23ef25f6f50e74acf405d69f3329955b834fea13a58159155a4784974b9416e5"
+  },
+  {
+    "file": "wardrobe/stripe.glb",
+    "sha256": "801f5259408260b99acefb2c1b06a091dcc3d5b53d296e319a8d3764010e73ab"
+  },
+  {
+    "file": "wardrobe/trainers.glb",
+    "sha256": "d233e105f88d11eada7ca75b66a10deb268f6ecc6721ec60666c48b8d8f05738"
+  },
+  {
+    "file": "wardrobe/wide.glb",
+    "sha256": "067a3d0545e121d21b0a80fa119b8cbb740440d198f6aeeb0b2db97e7071c0fd"
+  },
+  {
+    "file": "wardrobe/worker.glb",
+    "sha256": "6a2f3315fb6455f7323af16045e9fa666c90c8bf14f4cff82d913bf7219e943d"
+  },
+  {
+    "file": "wardrobe/wraps.glb",
+    "sha256": "2863a132324b25cf6aea369604527653c896688d500ffe3555795d348611fa41"
+  }
+]

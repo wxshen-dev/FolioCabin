@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>01 · Chestnut waves | FolioCabin</title>
+  <!-- license -->
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #233f35;
+      background: #f8f4ec;
+      font:
+        15px/1.45 'Segoe UI',
+        'Segoe UI',
+        sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+    }
+    header,
+    footer,
+    nav,
+    .bar {
+      display: flex;
+      align-items: center;
+    }
+    header,
+    footer {
+      padding: 0 3vw;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      min-height: 66px;
+    }
+    h1 {
+      font:
+        italic 28px Georgia,
+        serif;
+      margin: 0;
+      letter-spacing: -1px;
+    }
+    h1 span {
+      font:
+        15px 'Segoe UI',
+        sans-serif;
+      letter-spacing: 0;
+      border-left: 1px solid #c5c8b7;
+      padding-left: 14px;
+      margin-left: 12px;
+    }
+    header a {color:#27534a; font-size:14px; text-decoration: none}
+    header a:hover {text-decoration:underline}
+    #stats,
+    footer {
+      font-size: 13px;
+      color: #54675a;
+    }
+    main {
+      flex: 1;
+      min-height: 200px;
+      position: relative;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+      outline-offset: -4px;
+    }
+    canvas:active {
+      cursor: grabbing;
+    }
+    #status {
+      position: absolute;
+      inset: 48% 0 auto;
+      text-align: center;
+      pointer-events: none;
+    }
+    .bar {
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 0;
+    }
+    nav {
+      background: #e4e8df;
+      border-radius: 40px;
+      padding: 3px;
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      border-radius: 30px;
+      padding: 10px 17px;
+      min-height: 40px;
+    }
+    button:hover {
+      background: #d4dfd4;
+    }
+    button[aria-pressed='true'] {
+      background: #2b493e;
+      color: white;
+    }
+    button:focus-visible,
+    canvas:focus-visible {
+      outline: 3px solid #3785ad;
+    }
+    #rotate,
+    #reset {
+      border: 1px solid #c5cebf;
+    }
+    footer {
+      padding-bottom: 16px;
+      justify-content: center;
+    }
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+        align-content: center;
+        gap: 5px;
+        padding-top: 8px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      #stats {
+        width: 100%;
+        text-align: center;
+        font-size: 12px;
+      }
+      .bar {
+        gap: 8px;
+        font-size: 14px;
+      }
+      button {
+        padding: 8px 13px;
+      }
+      nav {
+        margin: 0 1vw;
+        max-width: 98vw;
+        flex-wrap: wrap;
+        justify-content: center;
+        border-radius: 22px;
+      }
+      nav button {
+        padding: 8px clamp(6px, 2.2vw, 12px);
+        white-space: nowrap;
+      }
+      footer {
+        font-size: 12px;
+        text-align: center;
+      }
+    }
+  </style>
+  <header>
+    <h1>FolioCabin<span>01 Chestnut waves</span></h1>
+    <span id="stats">Character study</span>
+    <a href="motion.html">Desk motions ↗</a>
+    <a href="closet.html">Fitting room ↗</a>
+  </header>
+  <main>
+    <canvas tabindex="0" aria-label="01 . Use arrows to rotate and plus or minus to zoom. PressHome to reset"></canvas>
+    <div role="status" id="status">Loading model…</div>
+  </main>
+  <div class="bar">
+    <nav aria-label="Camera">
+      <button data-view="front">Front</button><button data-view="three">Angle</button
+      ><button data-view="side">Side</button><button data-view="back">Back</button
+      ><button data-view="face">Face</button><button data-view="hand">Hands</button
+      ><button data-view="ear">Ears</button>
+    </nav>
+    <button id="rotate" aria-pressed="false">Auto rotate</button><button id="reset">to reset</button>
+  </div>
+  <footer>Drag to rotate · Scroll or pinch to zoom · Right-drag to pan · Double-click to switch views</footer>
+  <script>
+    /* viewer */
+  </script>
+</html>

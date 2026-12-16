@@ -1,0 +1,71 @@
+{
+  "name": "Jun Park",
+  "role": "Book designer",
+  "intro": "I design poetry books and field guides, from the first paper fold to the final press proof.",
+  "headline": [
+    "A book,",
+    "page by page."
+  ],
+  "roles": [
+    "Book design",
+    "Typography",
+    "Print"
+  ],
+  "studio": {
+    "preset": "ink-crane",
+    "hair": "tea",
+    "pet": "cat"
+  },
+  "workIntro": "Two books that ask the reader to use their hands.",
+  "projects": [
+    {
+      "id": "tide-tables",
+      "title": "Tide Tables",
+      "date": "2025",
+      "category": "Field guide",
+      "summary": "A pocket guide with tide times you can find by flipping the pages.",
+      "body": "On a coastal walk, the tide times need to be easy to find. I moved them to the page edges so readers could flip straight to the information they needed.\n\n## A visual key\n\nI drew a set of tide symbols to carry through the guide."
+    },
+    {
+      "id": "fold-index",
+      "title": "Fold Index",
+      "category": "Poetry",
+      "summary": "A series of single-sheet pamphlets with an illustration hidden in the last fold.",
+      "body": "How much of a poem can a single sheet reveal at once? I tried three folds in paper, then chose the one that kept the illustration hidden until the last verse."
+    }
+  ],
+  "about": "I design books you can carry on a walk or unfold at a table. I start with type and paper, testing how a reader will turn the page before I send a file to the printer.",
+  "sections": [
+    {
+      "id": "experience",
+      "label": "Experience",
+      "icon": "case",
+      "teaser": "Book design at Fieldline Press, 2022–2025.",
+      "body": "## Fieldline Press\n\n**Book designer · 2022–2025**\n\nI built page grids, chose typefaces and made paper dummies for poetry books and field guides. I worked with printers on proofs ahead of production."
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "icon": "book",
+      "teaser": "Visual communication at West Pier College.",
+      "body": "## West Pier College\n\nBA in Visual Communication, 2022."
+    },
+    {
+      "id": "skills",
+      "label": "Skills",
+      "icon": "pencil",
+      "teaser": "Typography, paper prototypes and print production.",
+      "body": "## On the page\n\nEditorial design, typography and page grids.\n\n## In the print shop\n\nPaper prototypes, proof review and print production."
+    }
+  ],
+  "publicLinks": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/"
+    }
+  ]
+}

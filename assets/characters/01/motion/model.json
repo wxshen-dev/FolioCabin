@@ -1,0 +1,14 @@
+{
+  "rigVersion": "fc-01.2",
+  "source": "79e188181d4731c0b3ea2c762e128c2cf6f081444eed58a18fa6d903ccff0340",
+  "sha256": "96fa1fa718d93c07d540e998b00f0b600a6a395a66ed4bd0392467b88ebabfd7",
+  "joints": 55,
+  "fps": 30,
+  "durations": {
+    "Seated": 2,
+    "Idle": 6,
+    "Typing": 5,
+    "Drink": 7
+  },
+  "bytes": 29289812
+}

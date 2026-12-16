@@ -1,0 +1,23 @@
+{
+  "id": "chestnut-wave",
+  "revision": 6,
+  "kind": "static-study",
+  "file": "character.glb",
+  "units": "m",
+  "up": "+Y",
+  "front": "+Z",
+  "parts": [
+    "Body",
+    "Bottom",
+    "Hair",
+    "Head",
+    "Shoes",
+    "Top"
+  ],
+  "vertices": 185293,
+  "triangles": 320908,
+  "primitives": 34,
+  "textures": 5,
+  "bytes": 12143112,
+  "sha256": "79e188181d4731c0b3ea2c762e128c2cf6f081444eed58a18fa6d903ccff0340"
+}

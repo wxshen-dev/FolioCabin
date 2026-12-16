@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "demo": true,
+  "lang": "en",
+  "basePath": "/sounds/",
+  "theme": "auto",
+  "profile": {
+    "name": "Jules",
+    "brand": "Jules Lee",
+    "headline": [
+      "A little space",
+      "for big ideas."
+    ],
+    "roles": [
+      "Field recordist",
+      "Sound artist",
+      "Portland"
+    ],
+    "role": "Field recordist in Portland.",
+    "intro": "I collect the sounds of places that are changing, one walk at a time.",
+    "email": "jules@example.org",
+    "art": "media/studio.webp",
+    "alt": "Jules working at an oak desk in a navy hoodie",
+    "links": [
+      {
+        "label": "Listening on Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Sound"
+      }
+    ]
+  },
+  "studio": {
+    "room": "study",
+    "character": "01",
+    "top": "hoodie",
+    "bottom": "denim",
+    "shoes": "loafers",
+    "pet": null
+  },
+  "navigation": [
+    {
+      "id": "field",
+      "type": "notes",
+      "label": "Journal",
+      "icon": "book",
+      "page": "pages/field.md",
+      "items": [
+        {
+          "id": "wind",
+          "title": "A quieter place for the microphone",
+          "category": "Practice",
+          "date": "2026-04-08",
+          "summary": "A notebook entry from the windy end of the pier.",
+          "page": "pages/wind.md"
+        },
+        {
+          "id": "pause",
+          "title": "Leaving room for the last sound",
+          "category": "Editing",
+          "date": "2026-03-11",
+          "summary": "Why I wait before packing up a recorder.",
+          "page": "pages/pause.md"
+        }
+      ]
+    },
+    {
+      "id": "tapes",
+      "type": "work",
+      "label": "Recordings",
+      "icon": "radio",
+      "page": "pages/tapes.md",
+      "items": [
+        {
+          "id": "platform",
+          "title": "The last train home",
+          "category": "Field recording",
+          "date": "2026-05-02",
+          "summary": "A platform at the end of a line, from the first brake squeal to the click of the station gate.",
+          "page": "pages/platform.md",
+          "cover": "media/wave.webp",
+          "alt": "A blue sound recorder between two clouds"
+        }
+      ]
+    },
+    {
+      "id": "bio",
+      "type": "about",
+      "label": "About",
+      "icon": "person",
+      "page": "pages/bio.md"
+    },
+    {
+      "id": "walks",
+      "type": "page",
+      "label": "Walks",
+      "icon": "leaf",
+      "teaser": "Two listening routes along the water and the railway.",
+      "page": "pages/walks.md"
+    },
+    {
+      "id": "kit",
+      "type": "page",
+      "label": "Kit",
+      "icon": "case",
+      "teaser": "The small things I take on every recording walk.",
+      "page": "pages/kit.md"
+    },
+    {
+      "id": "hello",
+      "type": "contact",
+      "label": "Contact",
+      "icon": "mail",
+      "page": "pages/hello.md"
+    }
+  ]
+}
