@@ -99,7 +99,7 @@ Mix the six characters with hair, clothes, shoes, bags and pets. Switch rooms wi
 
 ## Build on FolioCabin
 
-[Architecture](docs/architecture.md) · [Asset guide](docs/asset-standard.md) · [Contributing](CONTRIBUTING.md) · [Release checks](docs/12-release.md) · [Release notes](CHANGELOG.md)
+[Architecture](docs/architecture.md) · [Asset guide](docs/asset-standard.md) · [Contributing](CONTRIBUTING.md) · [Release notes](CHANGELOG.md)
 
 Run `npm run check` for the project tests. With Chrome installed, `npm run test:personalize` checks the sample from the 3D desk through to an individual project.
 

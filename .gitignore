@@ -24,10 +24,14 @@ __pycache__/
 # Local design boards include references and prompts. Release separately after review.
 /concepts/
 
+# Keep working plans and historical review notes out of releases.
+/IMPLEMENTATION_PLAN.md
+/docs/[0-9]*.md
+/docs/migration-audit.md
+
 # Ship the curated gallery, room loop and short tour. Keep working renders local.
 /docs/preview/*
 !/docs/preview/social-preview.png
-!/docs/preview/rooms.png
 !/docs/preview/cast.png
 !/docs/preview/first.png
 !/docs/preview/desk.webp

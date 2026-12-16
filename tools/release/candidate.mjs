@@ -19,7 +19,6 @@ const zip = join(output, stem + '.zip');
 const sha = (b) => createHash('sha256').update(b).digest('hex');
 const previews = new Set([
   'social-preview.png',
-  'rooms.png',
   'cast.png',
   'first.png',
   'desk.webp',
@@ -48,11 +47,12 @@ const top = new Set([
   '.github/PULL_REQUEST_TEMPLATE.md',
   'CONTRIBUTING.md',
   'ASSET_MANIFEST.md',
-  'IMPLEMENTATION_PLAN.md',
+  'docs/ai-customization.md',
+  'docs/architecture.md',
+  'docs/asset-standard.md',
 ]);
 const formats = {
-  assets: /\.(?:glb|json|webp|png|md)$/,
-  docs: /\.(?:md|png|jpg)$/,
+  assets: /\.(?:glb|json|webp|png)$/,
   tools: /\.(?:mjs|js|ts|py|svg|css|html)$/,
   tests: /\.(?:mjs|js)$/,
   portfolio: /\.(?:md|webp|json)$/,
@@ -131,16 +131,19 @@ for (const path of paths) {
 }
 const files = new Set(selected.keys());
 for (const path of top) assert(files.has(path), 'Missing ' + path);
-for (const path of files) {
-  if (!path.endsWith('.md') || /^(portfolio|examples)\//.test(path)) continue;
+// A restored GLB can exist locally even when its directory is absent from GitHub.
+const published = new Set([...files].filter((path) => !path.endsWith('.glb')));
+published.add(packedIndex);
+for (const path of published) {
+  if (!path.endsWith('.md') || /^(portfolio|examples\/[^/]+\/pages)\//.test(path)) continue;
   const prose = readFileSync(path, 'utf8')
     .replace(/```[^]*?```/g, '')
     .replace(/`[^`\n]+`/g, '');
-  for (const [, rel] of prose.matchAll(/\]\(([^)\s#]+)(?:#[^)]*)?\)/g)) {
+  for (const [, rel] of prose.matchAll(/(?:\]\(|(?:src|href|srcset)=")([^)"\s#]+)/g)) {
     if (/^https?:/.test(rel)) continue;
     const target = posix.join(posix.dirname(path), rel);
     assert(
-      files.has(target) || [...files].some((f) => f.startsWith(target.replace(/\/$/, '') + '/')),
+      published.has(target) || [...published].some((f) => f.startsWith(target.replace(/\/$/, '') + '/')),
       path + ' links to missing ' + rel,
     );
   }

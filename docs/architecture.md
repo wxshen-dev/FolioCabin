@@ -117,7 +117,7 @@ The brief adapter and folder reader share Markdown, media handling and URL valid
 - Add a project in the profile and link its Markdown. Check the directory, direct URL and history.
 - Add clothing to the wardrobe catalog after checking the shared rig. A room must never infer clothing from a character.
 - Add a room in [the room catalog](../tools/study/rooms/catalog.mjs), implement its builder, check contact planes and add both palettes. Exercise day, night, mobile, camera and return from an article.
-- Change the website in [theme](../tools/theme) without changing the skin, cloth or scene lighting. See [release verification](12-release.md) for comparison checks.
+- Change the website in [theme](../tools/theme) without changing the skin, cloth or scene lighting. See [release checks](../CONTRIBUTING.md#release-checks) for visual comparisons.
 
 Generated `dist/`, private `.cache/`, working boards, raw references and `artifacts/` stay outside the candidate.
 

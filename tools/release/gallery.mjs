@@ -1,7 +1,6 @@
 // Create the public documentation gallery from the English browser checks.
 import { chromium } from 'playwright-core';
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { rooms } from '../study/rooms/catalog.mjs';
 import { slots } from '../closet/catalog.mjs';
 
 // The GitHub reading copy uses only the public fixture, never a personal build.
@@ -36,7 +35,6 @@ function samplePortfolio() {
 }
 
 const folder = 'docs/preview/';
-const captures = 'artifacts/12/themes/';
 const png = (path) => 'data:image/png;base64,' + readFileSync(path + '.png').toString('base64');
 mkdirSync(folder, { recursive: true });
 const browser = await chromium.launch(
@@ -56,14 +54,6 @@ try {
     await page.locator('body').screenshot({ path: folder + name + '.png' });
   }
   if (!process.argv.includes('--portfolio')) {
-    await sheet(
-      'rooms',
-      2,
-      [...rooms, { id: 'orbital-night', title: 'Orbital Lab · After dark' }].map(({ id, title }) => ({
-        title,
-        src: png(captures + id),
-      })),
-    );
     await sheet(
       'cast',
       6,
