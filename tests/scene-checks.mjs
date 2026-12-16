@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
+
+// Shared CI runners can use software rendering for the first WebGL frame.
+const sceneTimeout = process.env.CI === 'true' ? 60000 : 15000;
+
 export const ready = (page, id = 'room') =>
-  page.waitForSelector('body[data-ready][data-settled="' + id + '"]', { timeout: 15000 });
+  page.waitForSelector('body[data-ready][data-settled="' + id + '"]', { timeout: sceneTimeout });
 
 // Check the rendered liquid, not just the route. Both the shoulder and the
 // braid can hide a mug that still projects inside the canvas.
