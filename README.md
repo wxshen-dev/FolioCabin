@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="#live-demo">Live demo</a> ·
+  <a href="https://wxshen-dev.github.io/FolioCabin/">Live demo</a> ·
   <a href="docs/preview/tour.mp4">Watch the 24-second tour</a> ·
   <a href="examples/first/README.md">Read a portfolio</a> ·
   <a href="#make-your-own-with-codex">Get started</a>
@@ -40,9 +40,9 @@ Open **Tide Tables** to see how Jun made tide times easier to find on a walk. Ch
 
 The demo’s **GitHub** and **LinkedIn** stickers lead to the platform homepages. Your own stickers use only the public links you provide.
 
-## Live demo
+## Run the demo locally
 
-Explore Mina Lin’s fictional portfolio locally. With Node.js 22.13 or later, open the project folder and run
+Explore Mina Lin’s fictional portfolio on your computer. With Node.js 22.13 or later, open the project folder and run
 
 ```sh
 npm ci
