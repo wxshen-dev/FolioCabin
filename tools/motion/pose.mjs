@@ -45,7 +45,9 @@ export function gazeAt(eyes, orientation, target) {
   };
 }
 
-export const home = (s) => v(s * 108, desk + 64, 239);
+// Offset the wrists to keep the fingertips over the home row as the palms turn in.
+export const home = (s) => v(s * 131, desk + 64, 247);
+const spread = { Thumb: 0.47, Index: 0.26, Middle: 0.19, Ring: 0.15, Little: 0.09 };
 
 // Shared chart in millimetres. Global rotations are solved in the same rest
 // axes; export converts to relative glTF rotations and metres just once.
@@ -98,7 +100,7 @@ export function pose(bones, clip, t, vessel = cup, braid = false, camera = null)
     const { parent, point } = bones.get(name),
       a = out.get(parent);
     const p = position ?? local(a, point.clone().sub(rest(parent)));
-    const l = a ? a.r.clone().invert().multiply(r) : r;
+    const l = a ? a.r.clone().invert().multiply(r).normalize() : r;
     out.set(name, { p, r, l });
   }
   put('Pelvis', q(), v(0, hip, 0));
@@ -207,8 +209,9 @@ export function pose(bones, clip, t, vessel = cup, braid = false, camera = null)
     );
     const gripR = mug.r.clone().multiply(rot(X, -Math.PI / 2));
     const palmR = rot(Z, (s * Math.PI) / 2).multiply(rot(X, -Math.PI / 2));
-    // Pitch down about the desk X axis after turning the palm over.
+    // Pitch down towards the keys, then turn each hand in along its forearm.
     palmR.premultiply(rot(X, 0.109));
+    palmR.premultiply(rot(Y, -s * 0.13));
     const wristR = palmR.slerp(gripR, a).multiply(rot(Y, s * 0.14));
     if (right && lift) {
       const arc = Math.sin(Math.PI * lift);
@@ -248,6 +251,8 @@ export function pose(bones, clip, t, vessel = cup, braid = false, camera = null)
     put('Elbow' + k, upper.clone().slerp(lower, 0.5));
     put('Cuff' + k, lower.clone().slerp(wristR, 0.32));
     put(hand, wristR);
+    // Release the typing spread as the right hand reaches for the cup or waves.
+    const atKeys = right ? (1 - reach) * (1 - lift) : 1;
     for (const f of Object.keys(fingers)) {
       const tap = hits[f + k] || 0;
       const curl =
@@ -259,13 +264,13 @@ export function pose(bones, clip, t, vessel = cup, braid = false, camera = null)
           ? [0.02, 0.06, 0.02]
           : [f === 'Little' ? -0.073 : f === 'Ring' ? 0.21 : f === 'Middle' ? 0.43 : 0.36, 0.52, 0.18];
       const relax = f === 'Thumb' ? [-0.15, 0.04, 0.05] : [-0.055, 0.02, 0];
-      let fingerR = wristR.clone();
+      const turn = spread[f] * atKeys + (f === 'Thumb' ? 0.218 * g : 0);
+      let fingerR = wristR
+        .clone()
+        .multiply(rot(Y, -s * 0.14))
+        .multiply(rot(X, -turn))
+        .multiply(rot(Y, s * 0.14));
       for (let i = 0; i < 3; i++) {
-        if (f === 'Thumb' && i === 0)
-          fingerR
-            .multiply(rot(Y, -s * 0.14))
-            .multiply(rot(X, -0.218 * g))
-            .multiply(rot(Y, s * 0.14));
         let angle = relax[i] * (1 - g) + grab[i] * g + curl[i] * tap;
         if (right && lift) {
           angle = MathUtils.lerp(angle, f === 'Thumb' ? -0.045 : 0.003 + Math.sin(t * 8 + i) * 0.01, lift);

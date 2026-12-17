@@ -14,19 +14,28 @@ function digit(p, s) {
   const x = a.x * s,
     y = -a.y,
     z = a.z;
-  const thumb = y < 105 && x < -6 && z > 36 && (y < 62 || z > 40) && y > 23;
-  const f = thumb ? 'Thumb' : z > 23 ? 'Index' : z > -0.5 ? 'Middle' : z > -23 ? 'Ring' : 'Little';
-  const [, [, mid], [, tip]] = fingers[f];
-  const reach = thumb ? smooth(z, 34, 42) * smooth(y, 25, 66) : smooth(y, 59, 79);
-  if (!reach) return [['Wrist' + k, 1]];
-  const m = smooth(y, mid - 9, mid + 9),
-    d = smooth(y, tip - 7, tip + 7);
-  return [
-    ['Wrist' + k, 1 - reach],
-    [f + '0' + k, reach * (1 - m)],
-    [f + '1' + k, reach * (m - d)],
-    [f + '2' + k, reach * d],
-  ];
+  // The thumb lies below the index finger in the bind pose. Blend through
+  // their web before assigning the two free digits to separate chains.
+  const across = z - 0.8 * x;
+  const thumb = y < 105 && across > 48;
+  const base = smooth(z, 26, 56) * (1 - smooth(x, -16, 9));
+  const thumbWeight = smooth(y, 22, 52) * MathUtils.lerp(base, Number(thumb), smooth(y, 57, 81));
+  const reach = thumb ? 0 : (1 - thumbWeight) * smooth(y, 66, 84);
+  const result = [['Wrist' + k, 1 - thumbWeight - reach]];
+  function chain(f, weight) {
+    if (!weight) return;
+    const [, [, mid], [, tip]] = fingers[f];
+    const m = smooth(y, mid - 9, mid + 9),
+      d = smooth(y, tip - 7, tip + 7);
+    result.push(
+      [f + '0' + k, weight * (1 - m)],
+      [f + '1' + k, weight * (m - d)],
+      [f + '2' + k, weight * d],
+    );
+  }
+  chain('Thumb', thumbWeight);
+  chain(z > 22.7 ? 'Index' : z > -0.5 ? 'Middle' : z > -23 ? 'Ring' : 'Little', reach);
+  return result;
 }
 // Find the two free sleeves below the gussets. The new cloth is one island
 // above this cut, including after welding the Blender UV splits.

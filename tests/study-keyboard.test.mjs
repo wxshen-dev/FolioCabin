@@ -1,9 +1,38 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Group, Vector3 } from 'three';
+import { outfits } from '../tools/closet/catalog.mjs';
 import { reader } from '../tools/motion/sample.mjs';
 import { fitLaptopCup, laptopCup } from '../tools/study/desk-motion.js';
 import { keyLayout } from '../tools/study/keyboard.js';
+
+test('both hands follow the forearms throughout all six typing clips', () => {
+  for (const { person } of outfits) {
+    const rig = reader(`assets/wardrobe/${person}.glb`);
+    const clip = rig.clips.find((c) => c.name === 'Typing');
+    const point = (name) => new Vector3().setFromMatrixPosition(rig.transforms[rig.index.get(name)].mat);
+    for (const i of clip.tracks[0].t.keys()) {
+      rig.frame(clip.name, i);
+      for (const side of ['L', 'R']) {
+        // Measure inward angles in the plane of the keyboard, mirrored about its centre.
+        const angle = (from, to) => {
+          const d = point(to + side).sub(point(from + side));
+          return (Math.atan2(side === 'L' ? -d.x : d.x, d.z) * 180) / Math.PI;
+        };
+        const arm = angle('Forearm', 'Wrist');
+        let previous = angle('Thumb0', 'Thumb2');
+        for (const digit of ['Index', 'Middle', 'Ring', 'Little']) {
+          const turn = angle(digit + '0', digit + '2');
+          assert.ok(
+            turn > 0 && turn < previous && Math.abs(turn - arm) < 8,
+            `${person} ${digit}${side} at ${i} (finger ${turn}°, forearm ${arm}°)`,
+          );
+          previous = turn;
+        }
+      }
+    }
+  }
+});
 
 test('the laptop fits all 17 authored presses on six separate keycaps', () => {
   const rig = reader();
